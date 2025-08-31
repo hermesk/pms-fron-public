@@ -9,7 +9,7 @@ import { selectorCompanyName } from '../../authentication/authentication.selecto
   styleUrls: ['./footer.component.css']
 })
 export class FooterComponent implements OnInit {
-  test: Date = new Date();
+  currentDate: Date = new Date();
 
   companyName: string;
   constructor(private store: Store<AppState>) {

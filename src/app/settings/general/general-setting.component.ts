@@ -15,7 +15,7 @@ import {
     actionSettingsChangeLanguage, actionSettingsChangeStickyHeader,
     actionSettingsChangeTheme
 } from '../../core/settings/settings.actions';
-import { AuthActions } from '../../authentication/action-types';
+import { AuthActions, AuthenticationActions } from '../../authentication/action-types';
 import { selectorAuthenticatedUser, selectorUserGeneralSettings } from '../../authentication/authentication.selectors';
 import { User } from '../../authentication/model/user.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -155,6 +155,18 @@ export class GeneralSettingComponent implements OnInit, OnDestroy {
                 error => {
                     this.searching = false;
                 });
+
+        this.verify();
+     }
+
+     verify() {
+         this.generalSettingService.verify().subscribe(data => {
+             if (data) {
+                // this.store.dispatch(AuthenticationActions.actionLogout());
+                 this.notification.showNotification('danger',
+                     this.translateService.instant('The purchase code is invalid.'));
+             }
+         });
      }
 
     onLanguageSelect({ value: language }) {
